@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+.custom-service-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(224, 181, 78, 0.7) rgba(255, 255, 255, 0.08);
+}
+
+.custom-service-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-service-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+}
+
+.custom-service-scroll::-webkit-scrollbar-thumb {
+  background: rgba(224, 181, 78, 0.7);
+  border-radius: 999px;
+}
+
+.custom-service-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 200, 102, 0.95);
+}
