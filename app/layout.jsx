@@ -19,6 +19,11 @@ export const metadata = {
   title: "Golden Heart Hospital Jabalpur",
   description:
     "Golden Heart Multispeciality Hospital, Jabalpur — quality cardiac care and multispeciality medical services.",
+     icons: {
+    icon: "/ghicon.webp",
+    shortcut: "/ghicon.webp",
+    apple: "/ghicon.webp",
+  },
 };
 
 export default function RootLayout({ children }) {
