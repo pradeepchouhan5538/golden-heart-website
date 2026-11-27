@@ -24,6 +24,7 @@ import {
   Stethoscope,
   Users,
   X,
+  UserRound,
 } from "lucide-react";
 
 /* =========================================================
@@ -350,14 +351,24 @@ function Hero({ onPickSpecialty, doctors, specialtyData }) {
             <div className="relative mt-4 flex items-center justify-between gap-4 border-t border-white/15 pt-4">
               <div className="flex items-center">
                 {doctors.slice(0, 5).map((d, i) => (
-                  <img
-                    key={d.slug}
-                    src={d.image}
-                    alt={d.name}
-                    className={`h-10 w-10 rounded-full border-2 border-[#06283a] object-cover object-top ${
-                      i > 0 ? "-ml-3" : ""
-                    }`}
-                  />
+                  d.image ? (
+  <img
+    key={d.slug}
+    src={d.image}
+    alt={d.name}
+    className="h-10 w-10 rounded-full object-cover"
+    loading="lazy"
+  />
+) : (
+  <div
+    key={d.slug}
+    className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500"
+  >
+    <span className="text-sm font-semibold">
+      {d.name?.replace(/^Dr\.?\s*/i, "").charAt(0).toUpperCase()}
+    </span>
+  </div>
+)
                 ))}
                 <span className="-ml-3 grid h-10 w-10 place-items-center rounded-full border-2 border-[#06283a] bg-[linear-gradient(135deg,#f3e2a6,#c39a3a)] text-[11px] font-bold text-[#06283a]">
                   +{Math.max(doctors.length - 5, 0)}
@@ -453,12 +464,32 @@ function DoctorCard({ doctor, index }) {
       {/* CIRCULAR DOCTOR IMAGE */}
       <div className="relative z-20 mx-auto h-37.5 w-37.5 shrink-0 rounded-full bg-linear-to-br from-[#d6ad55] via-white to-[#d99ba2] p-0.75 shadow-[0_8px_22px_rgba(166,95,103,0.18)] transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_15px_30px_rgba(166,95,103,0.28)] sm:h-41.25 sm:w-41.25 lg:h-43.75 lg:w-43.75">
         <div className="h-full w-full overflow-hidden rounded-full border-4 border-white bg-[#f8eded] ring-1 ring-[#e9b8bd]">
-          <img
-            src={doctor.image}
-            alt={doctor.name}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
-          />
+         {doctor.image ? (
+  <img
+    src={doctor.image}
+    alt={doctor.name}
+    loading="lazy"
+    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
+  />
+) : (
+  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#fff9f7] via-[#f8e9e8] to-[#efd5d3]">
+    {/* Soft decorative glow */}
+    <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-[#d9ad61]/15 blur-2xl" />
+
+    <div className="absolute -bottom-7 -left-5 h-24 w-24 rounded-full bg-[#d99ba2]/20 blur-2xl" />
+
+    {/* Avatar circle */}
+    <div className="relative flex h-[72%] w-[72%] items-center justify-center rounded-full border border-[#e8c5b7] bg-gradient-to-br from-white/90 via-[#fff5f2] to-[#f2dedd] shadow-[0_8px_22px_rgba(166,95,103,0.12)] transition-transform duration-700 group-hover:scale-105">
+      <UserRound
+        className="h-[58%] w-[58%] text-[#b77d78]"
+        strokeWidth={1.15}
+      />
+
+      {/* Small golden accent */}
+      <div className="absolute bottom-[12%] h-1 w-8 rounded-full bg-gradient-to-r from-[#d9ad61] to-[#d99ba2]" />
+    </div>
+  </div>
+)}
         </div>
       </div>
 
