@@ -204,22 +204,34 @@ export default function Header() {
                 : "shadow-[0_10px_30px_-14px_rgba(40,30,8,0.22),inset_0_1px_0_rgba(255,255,255,0.9)]"
             }`}
           >
+           
             {/* LOGO */}
             <Link
               href="/"
               onClick={closeMenu}
               aria-label="Golden Heart Hospital — home"
-              className="group flex min-w-max shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a98327]"
+              className="group flex min-w-0 shrink-0 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a98327]"
             >
-              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden max-[700px]:h-10 max-[700px]:w-10">
-                <img
-                  src="/images/blogs/goldenheart4.png"
-                  alt=""
-                  className="absolute left-1/2 top-1/2 block h-[148%] w-[148%] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply saturate-[1.08] contrast-[1.04] drop-shadow-[0_3px_7px_rgba(169,131,39,0.2)] transition-transform duration-500 group-hover:scale-[1.07]"
-                />
-              </span>
-              <Wordmark />
+              <img
+                src="/ghlogo.png"
+                alt="Golden Heart Hospital"
+                className="
+              block
+              h-[62px]
+              w-[275px]
+              object-contain
+              object-left
+              transition-transform
+              duration-300
+              group-hover:scale-[1.02]
+              max-[700px]:h-[50px]
+              max-[700px]:w-[215px]
+              max-[430px]:w-[180px]
+            "
+                fetchPriority="high"
+              />
             </Link>
+
 
             {/* DESKTOP NAVIGATION */}
             <nav
@@ -364,7 +376,11 @@ export default function Header() {
             >
               {/* Drawer head */}
               <div className="flex items-center justify-between px-6 pb-4 pt-5">
-                <Wordmark compact />
+                <img
+                  src="/ghlogo.png"
+                  alt="Golden Heart Hospital"
+                  className="h-[54px] w-[235px] object-contain object-left"
+                />
                 <motion.button
                   type="button"
                   onClick={closeMenu}
